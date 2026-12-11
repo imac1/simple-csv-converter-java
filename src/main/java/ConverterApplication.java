@@ -9,6 +9,7 @@ public class ConverterApplication {
 
 
     public static void main(String[] args) {
+
         if (args.length == 0) {
             System.out.println("No input file defined");
             return;
@@ -39,5 +40,12 @@ public class ConverterApplication {
 
         System.out.println("Fișier CSV: " + csvPath);
         System.out.println("Format: " + format);
+
+        SimpleCsvConverter csvConverter = new SimpleCsvConverter();
+        csvConverter.convert(csvPath);
+
+
     }
+
+
 }
