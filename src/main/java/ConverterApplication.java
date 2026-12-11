@@ -3,11 +3,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Locale;
 
+
 public class ConverterApplication {
 
-    enum OutputFormat {
-        JSON, XML, TABLE
-    }
+
 
     public static void main(String[] args) {
         if (args.length == 0) {
