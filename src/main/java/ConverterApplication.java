@@ -42,7 +42,7 @@ public class ConverterApplication {
         System.out.println("Format: " + format);
 
         SimpleCsvConverter csvConverter = new SimpleCsvConverter();
-        csvConverter.convert(csvPath);
+        csvConverter.convert(csvPath, format);
 
 
     }
