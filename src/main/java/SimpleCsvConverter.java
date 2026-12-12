@@ -1,10 +1,12 @@
 import formatter.OutputFormat;
 import formatter.OutputFormatter;
 import formatter.OutputFormatterFactory;
+import org.springframework.stereotype.Component;
 
 import java.nio.file.Path;
 import java.util.List;
 
+@Component
 public class SimpleCsvConverter {
 
     private final FileReader fileReader;

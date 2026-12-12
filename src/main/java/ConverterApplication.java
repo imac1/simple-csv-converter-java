@@ -1,15 +1,12 @@
 import formatter.OutputFormat;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Locale;
 
-
 public class ConverterApplication {
-
-
 
     public static void main(String[] args) {
 
@@ -24,16 +21,20 @@ public class ConverterApplication {
         }
 
         OutputFormat format = OutputFormat.TABLE;
+
         if (args.length == 2) {
             try {
-                format = OutputFormat.valueOf(args[0].toUpperCase(Locale.ROOT));
+                format = OutputFormat.valueOf(
+                        args[0].toUpperCase(Locale.ROOT));
             } catch (IllegalArgumentException ex) {
-                System.err.println("Format necunoscut. Alege json, xml sau table.");
+                System.err.println(
+                        "Format necunoscut. Alege json, xml sau table.");
                 return;
             }
         }
 
         Path csvPath;
+
         try {
             csvPath = Paths.get(args[args.length - 1]);
         } catch (InvalidPathException ex) {
@@ -44,20 +45,13 @@ public class ConverterApplication {
         System.out.println("Fișier CSV: " + csvPath);
         System.out.println("Format: " + format);
 
-        try (ClassPathXmlApplicationContext context =
-                     new ClassPathXmlApplicationContext(
-                             "applicationContext.xml")) {
+        try (AnnotationConfigApplicationContext context =
+                     new AnnotationConfigApplicationContext(AppConfig.class)) {
 
             SimpleCsvConverter csvConverter =
-                    context.getBean(
-                            "csvConverter",
-                            SimpleCsvConverter.class);
+                    context.getBean(SimpleCsvConverter.class);
 
             csvConverter.convert(csvPath, format);
         }
-
-
     }
-
-
 }
