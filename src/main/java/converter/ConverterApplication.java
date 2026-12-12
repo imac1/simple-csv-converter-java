@@ -1,3 +1,5 @@
+package converter;
+
 import formatter.OutputFormat;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
