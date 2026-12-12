@@ -1,4 +1,5 @@
 import formatter.OutputFormat;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
@@ -43,8 +44,17 @@ public class ConverterApplication {
         System.out.println("Fișier CSV: " + csvPath);
         System.out.println("Format: " + format);
 
-        SimpleCsvConverter csvConverter = new SimpleCsvConverter();
-        csvConverter.convert(csvPath, format);
+        try (ClassPathXmlApplicationContext context =
+                     new ClassPathXmlApplicationContext(
+                             "applicationContext.xml")) {
+
+            SimpleCsvConverter csvConverter =
+                    context.getBean(
+                            "csvConverter",
+                            SimpleCsvConverter.class);
+
+            csvConverter.convert(csvPath, format);
+        }
 
 
     }

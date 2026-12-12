@@ -7,8 +7,15 @@ import java.util.List;
 
 public class SimpleCsvConverter {
 
-    private final FileReader fileReader = new FileReader();
-    private final OutputFormatterFactory formatterFactory = new OutputFormatterFactory();
+    private final FileReader fileReader;
+    private final OutputFormatterFactory formatterFactory;
+
+    public SimpleCsvConverter (FileReader fileReader,
+         OutputFormatterFactory formatterFactory) {
+     this.fileReader = fileReader;
+     this.formatterFactory = formatterFactory;
+ }
+
 
     public void convert(Path file) {
          convert(file, OutputFormat.TABLE);
