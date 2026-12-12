@@ -5,7 +5,7 @@ import org.springframework.context.annotation.ComponentScan;
 
 
 @Configuration
-@ComponentScan("converter")
+@ComponentScan(basePackages = {"converter", "formatter"})
 public class AppConfig {
 
 
