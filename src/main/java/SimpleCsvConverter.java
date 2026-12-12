@@ -1,8 +1,14 @@
+import formatter.OutputFormat;
+import formatter.OutputFormatter;
+import formatter.OutputFormatterFactory;
+
 import java.nio.file.Path;
+import java.util.List;
 
 public class SimpleCsvConverter {
 
     private final FileReader fileReader = new FileReader();
+    private final OutputFormatterFactory formatterFactory = new OutputFormatterFactory();
 
     public void convert(Path file) {
          convert(file, OutputFormat.TABLE);
@@ -10,8 +16,11 @@ public class SimpleCsvConverter {
 
 
     public void convert (Path file, OutputFormat outputFormat ) {
-        fileReader.readData(file);
-        System.out.println("I convert CSV to output format");
+        List<List<String>> data =  fileReader.readData(file);
+        OutputFormatter formatter =
+                formatterFactory.createByFormat(outputFormat);
+
+        formatter.printToConsole(data);
     }
 
 
